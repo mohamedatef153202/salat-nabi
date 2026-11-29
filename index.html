@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d2e">
+<title>صلِّ على النبي ﷺ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0b3d2e,#06251c);color:#f4ecd8;font-family:"Amiri","Noto Naskh Arabic",system-ui,Tahoma,sans-serif;padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin:0 auto}
+h1{font-size:24px;text-align:center;margin:18px 0 4px;color:#e8c872;font-weight:700}
+.ayah{font-size:17px;text-align:center;line-height:2;color:#cfe3d8;margin:0 6px 14px}
+.card{background:#ffffff12;border:1px solid #ffffff1f;border-radius:20px;padding:16px;margin-bottom:14px}
+.phrase{font-size:22px;text-align:center;line-height:1.9;color:#fff}
+#tap{display:block;margin:12px auto 6px;width:210px;height:210px;border-radius:50%;border:6px solid #e8c872;background:radial-gradient(circle at 35% 30%,#1f7a58,#0e4d37);color:#fff;font-size:64px;font-family:inherit;box-shadow:0 10px 40px #0008;transition:transform .08s}
+#tap:active{transform:scale(.95)}
+.stats{display:flex;gap:8px;text-align:center}
+.stats div{flex:1;background:#00000030;border-radius:14px;padding:10px 4px}
+.stats b{display:block;font-size:24px;color:#e8c872}
+.stats span{font-size:13px;color:#b9d2c5}
+.goal{height:8px;background:#00000040;border-radius:4px;overflow:hidden;margin:12px 0 4px}
+.goal i{display:block;height:100%;width:0;background:#e8c872;transition:width .3s}
+h2{font-size:18px;margin:0 0 10px;color:#e8c872}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+input[type=time],input[type=number]{background:#00000040;color:#fff;border:1px solid #ffffff30;border-radius:10px;padding:8px;font-size:16px;font-family:inherit}
+button.b{background:#e8c872;color:#1a2a20;border:0;border-radius:12px;padding:11px 14px;font-size:16px;font-family:inherit;font-weight:700}
+button.g{background:#ffffff1a;color:#fff}
+.note{font-size:13px;line-height:1.8;color:#b9d2c5}
+.note b{color:#e8c872}
+#msg{min-height:20px;font-size:14px;color:#e8c872;margin-top:6px}
+a.b{display:block;text-align:center;text-decoration:none;background:#e8c872;color:#1a2a20;border-radius:12px;padding:12px;font-weight:700}
+.sw{position:relative;width:48px;height:28px}
+.sw input{opacity:0;width:0;height:0}
+.sw s{position:absolute;inset:0;background:#00000050;border-radius:14px;transition:.2s}
+.sw s:before{content:"";position:absolute;width:22px;height:22px;top:3px;right:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+s{background:#2aa874}
+.sw input:checked+s:before{right:23px}
+</style>
+</head>
+<body>
+<h1>صلِّ على النبي ﷺ</h1>
+<p class="ayah">﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾<br><small>الأحزاب: ٥٦</small></p>
+<div class="card">
+ <div class="phrase" id="phrase">اللهم صلِّ وسلِّم على نبينا محمد</div>
+ <button id="tap" aria-label="عدّاد">0</button>
+ <div class="goal"><i id="gbar"></i></div>
+ <div class="note" style="text-align:center" id="gtxt"></div>
+ <div class="stats" style="margin-top:10px">
+  <div><b id="stT">0</b><span>اليوم</span></div>
+  <div><b id="stS">0</b><span>أيام متتالية</span></div>
+  <div><b id="stA">0</b><span>الإجمالي</span></div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="b g" id="chg">تغيير الصيغة</button><button class="b g" id="rst">تصفير اليوم</button></div>
+</div>
+<div class="card">
+ <h2>التذكير اليومي</h2>
+ <label class="row"><span>تفعيل التذكير</span><span class="sw"><input type="checkbox" id="on"><s></s></span></label>
+ <div class="times" id="times"></div>
+ <div class="row"><input type="time" id="newT" value="12:00"><button class="b g" id="addT">إضافة وقت</button></div>
+ <div class="row"><span>الهدف اليومي</span><input type="number" id="goal" min="1" max="100000" style="width:110px"></div>
+ <div class="row"><button class="b" id="perm">السماح بالإشعارات</button><button class="b g" id="test">تجربة إشعار</button></div>
+ <div id="msg"></div>
+ <p class="note"><b>مهم، بصراحة:</b> التطبيقات التي تُثبَّت من المتصفح لا تستطيع ضمان إشعار في الموعد بالضبط وهي مغلقة. على أندرويد (كروم) قد يصل الإشعار إذا كان التطبيق مثبّتًا ومسموحًا له، لكن النظام قد يؤخره أو يمنعه لتوفير البطارية. لتذكير مضمون كل يوم أضِف التذكير إلى تقويم جوجل بالزر التالي، فيعمل مثل المنبّه.</p>
+ <a class="b" id="cal" target="_blank" rel="noopener">إضافة تذكير يومي مضمون إلى تقويم جوجل</a>
+</div>
+<div class="card"><button class="b" id="inst" style="display:none;width:100%">تثبيت التطبيق</button>
+<p class="note" id="iosn" style="margin:0">لتثبيت التطبيق: افتح قائمة المتصفح (⋮) ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></div>
+<script src="app.js"></script>
+</body>
+</html>
